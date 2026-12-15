@@ -1,0 +1,56 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+.card {
+  background: #1e293b;
+  padding: 40px;
+  border-radius: 16px;
+  text-align: center;
+  min-width: 300px;
+}
+h1 { margin: 0 0 20px; font-size: 24px; }
+#display {
+  font-size: 64px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  margin: 20px 0;
+  font-variant-numeric: tabular-nums;
+}
+.controls {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+input[type="number"] {
+  width: 80px;
+  padding: 8px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+  text-align: center;
+}
+button {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  background: #3b82f6;
+  color: #fff;
+}
+button:hover { background: #2563eb; }
+button:disabled { background: #475569; cursor: not-allowed; }
+#message {
+  margin-top: 16px;
+  font-size: 18px;
+  color: #facc15;
+  min-height: 24px;
+}
