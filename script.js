@@ -1,3 +1,5 @@
+'use strict';
+
 let totalSeconds = 0;
 let remaining = 0;
 let timerId = null;
@@ -5,6 +7,7 @@ let isRunning = false;
 
 const display = document.getElementById("display");
 const minutesInput = document.getElementById("minutes");
+const secondsInput = document.getElementById("seconds");
 const startBtn = document.getElementById("startBtn");
 const pauseBtn = document.getElementById("pauseBtn");
 const resetBtn = document.getElementById("resetBtn");
@@ -22,17 +25,28 @@ function render() {
 
 function start() {
   if (isRunning) return;
+
   if (remaining === 0) {
-    const mins = parseInt(minutesInput.value, 10);
-    if (!mins || mins < 1) {
-      message.textContent = "Введите минуты (от 1)";
+    const mins = parseInt(minutesInput.value, 10) || 0;
+    const secs = parseInt(secondsInput.value, 10) || 0;
+
+    if (mins < 0 || secs < 0 || secs > 59) {
+      message.textContent = "Введите корректное время";
       return;
     }
-    totalSeconds = mins * 60;
+
+    const total = mins * 60 + secs;
+    if (total < 1) {
+      message.textContent = "Введите время (хотя бы 1 секунду)";
+      return;
+    }
+
+    totalSeconds = total;
     remaining = totalSeconds;
     message.textContent = "";
     render();
   }
+
   isRunning = true;
   startBtn.disabled = true;
   pauseBtn.disabled = false;
@@ -92,6 +106,5 @@ startBtn.addEventListener("click", start);
 pauseBtn.addEventListener("click", pause);
 resetBtn.addEventListener("click", reset);
 
-// Изначально кнопка паузы неактивна
 pauseBtn.disabled = true;
 render();
