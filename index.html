@@ -11,7 +11,8 @@
     <h1>⏱️ Таймер</h1>
     <div id="display">00:00</div>
     <div class="controls">
-      <input type="number" id="minutes" min="1" max="180" value="5" placeholder="Минуты">
+      <input type="number" id="minutes" min="0" max="180" value="5" placeholder="Минуты" aria-label="Минуты">
+      <input type="number" id="seconds" min="0" max="59" value="0" placeholder="Секунды" aria-label="Секунды">
       <button id="startBtn">Старт</button>
       <button id="pauseBtn">Пауза</button>
       <button id="resetBtn">Сброс</button>
